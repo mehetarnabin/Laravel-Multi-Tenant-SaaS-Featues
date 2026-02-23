@@ -15,35 +15,42 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Create Company A
-        $companyA = \App\Models\Company::create(['name' => 'Company A']);
-
-        // Create User for Company A
-        \App\Models\User::create([
+        // Stable Admin for Company A
+        $companyA = \App\Models\Company::factory()->create(['name' => 'Company A']);
+        \App\Models\User::factory()->create([
             'company_id' => $companyA->id,
             'name' => 'Admin User A',
             'email' => 'adminA@example.com',
-            'password' => \Illuminate\Support\Facades\Hash::make('password'),
+            'is_admin' => true,
         ]);
 
-        // Create Project and Tasks for Company A
-        $projectA = \App\Models\Project::create(['name' => 'Project Alpha', 'company_id' => $companyA->id]);
-        \App\Models\Task::create(['name' => 'Task 1', 'project_id' => $projectA->id, 'company_id' => $companyA->id]);
-        \App\Models\Task::create(['name' => 'Task 2', 'project_id' => $projectA->id, 'company_id' => $companyA->id]);
-
-        // Create Company B
-        $companyB = \App\Models\Company::create(['name' => 'Company B']);
-
-        // Create User for Company B
-        \App\Models\User::create([
+        // Stable Admin for Company B
+        $companyB = \App\Models\Company::factory()->create(['name' => 'Company B']);
+        \App\Models\User::factory()->create([
             'company_id' => $companyB->id,
             'name' => 'Admin User B',
             'email' => 'adminB@example.com',
-            'password' => \Illuminate\Support\Facades\Hash::make('password'),
+            'is_admin' => true,
         ]);
 
-        // Create Project and Tasks for Company B
-        $projectB = \App\Models\Project::create(['name' => 'Project Beta', 'company_id' => $companyB->id]);
-        \App\Models\Task::create(['name' => 'Task X', 'project_id' => $projectB->id, 'company_id' => $companyB->id]);
+        \App\Models\Company::factory(3)->create()->each(function ($company) {
+            // Create user for each company
+            \App\Models\User::factory()->create([
+                'company_id' => $company->id,
+                'email' => strtolower(preg_replace('/[^A-Za-z0-9]/', '.', $company->name)) . '@example.com',
+            ]);
+        });
+
+        // Populate all companies with projects and tasks
+        \App\Models\Company::all()->each(function ($company) {
+            \App\Models\Project::factory(rand(2, 4))->create([
+                'company_id' => $company->id,
+            ])->each(function ($project) use ($company) {
+                \App\Models\Task::factory(rand(5, 10))->create([
+                    'project_id' => $project->id,
+                    'company_id' => $company->id,
+                ]);
+            });
+        });
     }
 }

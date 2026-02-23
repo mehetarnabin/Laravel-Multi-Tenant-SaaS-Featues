@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome | Antigravity SaaS</title>
+    <title>Welcome | Multi-Tenant Project Manager SaaS</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -155,7 +155,7 @@
 
 <body>
     <div class="login-card">
-        <div class="logo">ANTIGRAVITY</div>
+        <div class="logo">Multi-Tenant Project Manager</div>
         <div class="subtitle">Multi-Tenant Project Manager</div>
 
         <form action="{{ url('/projects') }}" method="GET">

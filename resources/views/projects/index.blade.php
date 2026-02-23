@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard | Antigravity SaaS</title>
+    <title>Dashboard | Multi-Tenant Project Manager SaaS</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -139,9 +139,13 @@
 <body>
     <div class="container">
         <header>
-            <div class="logo">ANTIGRAVITY.SaaS</div>
+            <div class="logo">Multi-Tenant Project Manager SaaS</div>
             <div class="user-badge">
-                {{ auth()->user()->company->name }} | <strong>{{ auth()->user()->name }}</strong>
+                @if(auth()->check())
+                {{ auth()->user()->company->name ?? 'No Company' }} | <strong>{{ auth()->user()->name }}</strong>
+                @else
+                Guest Mode
+                @endif
             </div>
         </header>
 

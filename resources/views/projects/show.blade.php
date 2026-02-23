@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $project->name }} | Antigravity SaaS</title>
+    <title>{{ $project->name }} | Multi-Tenant Project Manager SaaS</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -141,7 +141,7 @@
         <a href="{{ url('/projects') }}" class="back-link">&larr; Back to Projects</a>
 
         <header>
-            <a href="{{ url('/projects') }}" class="logo">ANTIGRAVITY.SaaS</a>
+            <a href="{{ url('/projects') }}" class="logo">Multi-Tenant Project Manager SaaS</a>
         </header>
 
         @if(session('success'))
